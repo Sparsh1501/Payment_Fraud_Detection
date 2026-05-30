@@ -1,0 +1,107 @@
+server:
+  port: ${FRAUD_SERVICE_PORT:8080}
+
+spring:
+  application:
+    name: fraud-detection-service
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:frauddb}
+    username: ${POSTGRES_USER:fraud}
+    password: ${POSTGRES_PASSWORD:fraud_secret}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 200ms
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: fraud-detection-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      max-poll-records: 500
+      properties:
+        spring.json.trusted.packages: "com.fraud.dto,com.fraud.event"
+        isolation.level: read_committed
+    producer:
+      acks: all
+      retries: 3
+      properties:
+        enable.idempotence: true
+    listener:
+      ack-mode: manual
+      concurrency: 6
+
+ml-service:
+  base-url: ${ML_SERVICE_BASE_URL:http://localhost:8001}
+  timeout-ms: 40
+  circuit-breaker-threshold: 5
+
+fraud:
+  score-threshold-block: ${FRAUD_SCORE_THRESHOLD_BLOCK:0.7}
+  score-threshold-review: ${FRAUD_SCORE_THRESHOLD_REVIEW:0.4}
+  velocity-window-1h: 3600
+  velocity-window-24h: 86400
+  fallback-on-ml-failure: REVIEW
+  hard-block:
+    new-customer-amount-limit: 500000
+    new-customer-max-account-age-days: 7
+    device-velocity-1h-limit: 10
+    bin-blocklist: "999999,666666,000000"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    distribution:
+      percentiles-histogram:
+        fraud.pipeline.latency: true
+        fraud.ml.latency: true
+      percentiles:
+        fraud.pipeline.latency: 0.5,0.95,0.99
+        fraud.ml.latency: 0.5,0.95,0.99
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      mlScoring:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+
+logging:
+  level:
+    root: INFO
+    com.fraud: INFO

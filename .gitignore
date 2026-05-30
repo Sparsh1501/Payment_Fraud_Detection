@@ -1,0 +1,93 @@
+# ==============================================================================
+# Root .gitignore — covers Java/Gradle, Python, Docker, IDE, OS, and secrets.
+# ==============================================================================
+
+# --- Secrets & local env ------------------------------------------------------
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# --- OS / IDE -----------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+nbproject/
+.classpath
+.project
+.settings/
+
+# --- Logs ---------------------------------------------------------------------
+*.log
+logs/
+
+# --- Java / Gradle ------------------------------------------------------------
+.gradle/
+build/
+out/
+bin/
+target/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Keep the Gradle wrapper jar — it's intentionally checked in.
+!gradle-wrapper.jar
+
+# Spring Boot / Maven leftovers
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# Allow the Gradle wrapper jar despite *.jar above.
+!**/gradle/wrapper/gradle-wrapper.jar
+
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+nosetests.xml
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# --- Model artifacts & generated data ----------------------------------------
+# These are produced by `python training/train.py` and are large/binary.
+ml-scoring-service/models/*.pkl
+ml-scoring-service/models/*.png
+ml-scoring-service/models/model_meta.json
+ml-scoring-service/training/data/
+
+# --- Docker -------------------------------------------------------------------
+*.pid
+.docker/
+
+# --- Misc ---------------------------------------------------------------------
+node_modules/
+tmp/
+temp/

@@ -1,0 +1,37 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /fraud-detection-service
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      spring:
+        patterns:
+          - "org.springframework*"
+      testing:
+        patterns:
+          - "org.junit*"
+          - "org.testcontainers*"
+          - "*mockito*"
+
+  - package-ecosystem: pip
+    directory: /ml-scoring-service
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: docker
+    directory: /fraud-detection-service
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: docker
+    directory: /ml-scoring-service
+    schedule:
+      interval: weekly

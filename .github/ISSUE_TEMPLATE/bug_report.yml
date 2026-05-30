@@ -1,0 +1,82 @@
+name: Bug report
+description: Report something that isn't working as expected.
+title: "[bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug! Please fill out the form below.
+        For security issues, please follow [SECURITY.md](../blob/main/SECURITY.md) instead.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - fraud-detection-service (Java)
+        - ml-scoring-service (Python)
+        - Kafka topics / consumers
+        - Database / Flyway migrations
+        - Docker / docker-compose
+        - Observability (Prometheus / Grafana)
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly and concisely.
+      placeholder: When I POST to /api/v1/simulate with payload X, I get response Y but expected Z.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: A minimal sequence of commands or actions that reproduces the issue.
+      placeholder: |
+        1. `docker compose up`
+        2. `curl -X POST ...`
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / stack trace
+      description: Paste relevant logs (please redact sensitive data).
+      render: shell
+
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      description: Tag, release, or `git rev-parse HEAD`.
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, JDK, Python, Docker versions; whether running via Compose or locally.
+      placeholder: |
+        OS: Ubuntu 22.04
+        JDK: Temurin 17.0.12
+        Python: 3.11.8
+        Docker: 24.0.7
+    validations:
+      required: true

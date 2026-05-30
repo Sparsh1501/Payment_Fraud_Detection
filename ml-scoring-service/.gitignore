@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# Generated data and trained model artifacts (recreated by training/train.py)
+training/data/
+models/*.pkl
+models/*.png
+models/model_meta.json

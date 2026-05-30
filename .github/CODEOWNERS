@@ -1,0 +1,10 @@
+# Default owner for everything in the repo.
+* @Sparsh1501
+
+# Stricter ownership for security-sensitive areas.
+/.github/                                                @Sparsh1501
+/SECURITY.md                                             @Sparsh1501
+/fraud-detection-service/src/main/java/com/fraud/decision/   @Sparsh1501
+/fraud-detection-service/src/main/java/com/fraud/scoring/    @Sparsh1501
+/ml-scoring-service/app/model/                           @Sparsh1501
+/ml-scoring-service/training/                            @Sparsh1501

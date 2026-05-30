@@ -1,0 +1,50 @@
+# Default: text, normalize line endings to LF in the repo, native on checkout.
+* text=auto eol=lf
+
+# --- Force LF for all shell/POSIX scripts so containers can execute them. ----
+*.sh           text eol=lf
+gradlew        text eol=lf
+entrypoint.sh  text eol=lf
+
+# --- Force CRLF for Windows batch files. -------------------------------------
+*.bat          text eol=crlf
+*.cmd          text eol=crlf
+
+# --- Source files: explicit text (helps GitHub diffs) ------------------------
+*.java         text diff=java
+*.kt           text
+*.gradle       text
+*.kts          text
+*.py           text diff=python
+*.yml          text
+*.yaml         text
+*.json         text
+*.md           text diff=markdown
+*.xml          text
+*.properties   text
+*.sql          text
+*.csv          text
+Dockerfile     text
+*.dockerignore text
+
+# --- Treat as binary so git doesn't try to diff or normalize them. -----------
+*.jar          binary
+*.war          binary
+*.ear          binary
+*.pkl          binary
+*.png          binary
+*.jpg          binary
+*.jpeg         binary
+*.gif          binary
+*.ico          binary
+*.zip          binary
+*.gz           binary
+*.tar          binary
+*.parquet      binary
+
+# --- linguist hints (improves the language breakdown shown on GitHub) --------
+ml-scoring-service/training/data/** linguist-generated=true
+ml-scoring-service/models/**        linguist-generated=true
+fraud-detection-service/gradle/wrapper/gradle-wrapper.jar linguist-vendored=true
+fraud-detection-service/gradlew     linguist-vendored=true
+fraud-detection-service/gradlew.bat linguist-vendored=true
