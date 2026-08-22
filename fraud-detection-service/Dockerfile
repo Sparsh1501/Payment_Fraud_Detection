@@ -1,5 +1,5 @@
 # --- Build stage ---
-FROM eclipse-temurin:17-jdk AS builder
+FROM eclipse-temurin:24-jdk AS builder
 WORKDIR /workspace
 
 COPY gradlew settings.gradle build.gradle ./
@@ -10,7 +10,7 @@ COPY src ./src
 RUN ./gradlew --no-daemon clean bootJar -x test
 
 # --- Run stage ---
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:24-jre
 WORKDIR /app
 
 RUN useradd -ms /bin/sh app
